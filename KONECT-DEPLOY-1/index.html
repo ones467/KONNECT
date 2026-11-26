@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KONNECT | Login</title>
+
+    <link rel="stylesheet" href="home.css">
+
+    <style>
+        /* ===================================
+           KONNECT LOGIN AND LOADING SCREEN
+           =================================== */
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: #080D18;
+            font-family: Arial, sans-serif;
+        }
+
+        /* LOADING SCREEN */
+
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            padding: 24px;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    ellipse at 50% 55%,
+                    rgba(22, 75, 135, 0.25),
+                    transparent 65%
+                ),
+                linear-gradient(
+                    145deg,
+                    #0B1527,
+                    #050912 75%
+                );
+
+            opacity: 1;
+
+            transition:
+                opacity 0.8s ease,
+                visibility 0.8s ease;
+        }
+
+        #loading-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* FRIEND SILHOUETTES */
+
+        .loading-scene {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            pointer-events: none;
+        }
+
+        .loading-scene svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* LOADING CONTENT */
+
+        .loading-content {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 430px;
+
+            text-align: center;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .loading-logo {
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 20px;
+
+            border: 1px solid rgba(108, 188, 255, 0.5);
+            border-radius: 18px;
+
+            background: rgba(28, 93, 157, 0.22);
+
+            color: #9BD7FF;
+            font-size: 30px;
+            font-weight: 800;
+
+            box-shadow:
+                0 0 35px rgba(43, 143, 255, 0.18);
+        }
+
+        #loading-screen h1 {
+            margin: 0;
+
+            color: #FFFFFF;
+
+            font-size: clamp(34px, 8vw, 48px);
+            font-weight: 800;
+            letter-spacing: 5px;
+
+            text-shadow:
+                0 0 35px rgba(62, 155, 255, 0.2);
+        }
+
+
+        .loading-word {
+            display: flex;
+            justify-content: center;
+            gap: clamp(2px, 1vw, 8px);
+            margin: 0;
+            color: #FFFFFF;
+            font-size: clamp(38px, 10vw, 64px);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 35px rgba(62, 155, 255, 0.28);
+        }
+
+        .loading-word span {
+            display: inline-block;
+            animation: konectLetter 2.4s cubic-bezier(.2,.75,.25,1) infinite;
+            animation-delay: calc(var(--letter-index, 0) * 0.08s);
+        }
+
+        .loading-word span:nth-child(1) { --letter-index: 0; --spread: -22px; }
+        .loading-word span:nth-child(2) { --letter-index: 1; --spread: -15px; }
+        .loading-word span:nth-child(3) { --letter-index: 2; --spread: -8px; }
+        .loading-word span:nth-child(4) { --letter-index: 3; --spread: 0px; }
+        .loading-word span:nth-child(5) { --letter-index: 4; --spread: 8px; }
+        .loading-word span:nth-child(6) { --letter-index: 5; --spread: 15px; }
+        .loading-word span:nth-child(7) { --letter-index: 6; --spread: 22px; }
+
+        @keyframes konectLetter {
+            0%, 18%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            48% {
+                transform: translate(var(--spread), -16px) scale(1.08);
+                opacity: 0.72;
+            }
+            72% {
+                transform: translate(calc(var(--spread) * -0.25), 5px) scale(0.96);
+                opacity: 0.9;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .loading-word span {
+                animation: none;
+            }
+        }
+
+        .loading-tagline {
+            margin: 13px 0 0;
+
+            color: #A9C0DD;
+
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .loading-message {
+            margin: 42px 0 15px;
+
+            color: #B5C9E3;
+
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        /* PREMIUM LOADING BAR */
+
+        .loading-bar {
+            position: relative;
+
+            width: 100%;
+            height: 5px;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            background: rgba(113, 159, 207, 0.15);
+
+            box-shadow:
+                0 0 15px rgba(35, 133, 255, 0.08);
+        }
+
+        .loading-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 40%;
+            height: 100%;
+
+            border-radius: inherit;
+
+            background: linear-gradient(
+                90deg,
+                #2563EB,
+                #38BDF8,
+                #B6F1FF
+            );
+
+            box-shadow:
+                0 0 18px rgba(56, 189, 248, 0.8);
+
+            animation: loadingMove 1.6s ease-in-out infinite;
+        }
+
+        @keyframes loadingMove {
+            0% {
+                left: -40%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .loading-bottom {
+            margin-top: 18px;
+
+            color: #6F8AAA;
+
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* LOGIN PAGE */
+
+        #login-page {
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            width: 100%;
+            box-sizing: border-box;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 24px 16px;
+
+            background:
+                radial-gradient(
+                    ellipse at 15% 15%,
+                    rgba(33, 108, 190, 0.18),
+                    transparent 45%
+                ),
+                linear-gradient(
+                    145deg,
+                    #0B1527,
+                    #050912
+                );
+
+            opacity: 0;
+
+            transition: opacity 0.8s ease;
+        }
+
+        #login-page.show {
+            display: flex;
+        }
+
+        #login-page.visible {
+            opacity: 1;
+        }
+
+        #login-page .login-container {
+            width: 100%;
+            max-width: 420px;
+
+            box-sizing: border-box;
+
+            padding: 38px 30px;
+
+            border: 1px solid rgba(130, 180, 240, 0.17);
+            border-radius: 22px;
+
+            background: rgba(17, 30, 51, 0.96);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.4),
+                0 0 35px rgba(30, 110, 210, 0.08);
+
+            text-align: center;
+        }
+
+        #login-page .login-container h1 {
+            color: #70B7FF;
+
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 2px;
+
+            margin-bottom: 12px;
+        }
+
+        #login-page .login-container > p {
+            color: #A9BCD5;
+
+            font-size: 14px;
+            line-height: 1.6;
+
+            margin-bottom: 28px;
+        }
+
+        #login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        #login-form input {
+            width: 100%;
+            box-sizing: border-box;
+
+            padding: 15px 16px;
+            margin: 0;
+
+            border: 1px solid #293C57;
+            border-radius: 11px;
+
+            background: #0B1729;
+
+            color: #F5F8FF;
+            font-size: 15px;
+
+            outline: none;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        #login-form input::placeholder {
+            color: #8194AE;
+        }
+
+        #login-form input:focus {
+            border-color: #48A5FF;
+
+            box-shadow:
+                0 0 0 3px rgba(72, 165, 255, 0.13);
+        }
+
+        #login-form button {
+            width: 100%;
+
+            padding: 15px;
+            margin-top: 6px;
+
+            border: none;
+            border-radius: 11px;
+
+            background: linear-gradient(
+                135deg,
+                #2676ED,
+                #319CF5
+            );
+
+            color: white;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 22px rgba(38, 118, 237, 0.25);
+
+            transition:
+                transform 0.2s ease,
+                filter 0.2s ease;
+        }
+
+        #login-form button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+
+        #login-form button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        #login-message {
+            margin-top: 14px;
+            margin-bottom: 0;
+
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        #login-page .login-footer {
+            margin-top: 25px;
+            padding-top: 22px;
+
+            border-top: 1px solid rgba(150, 180, 220, 0.13);
+        }
+
+        #login-page .login-footer a {
+            color: #80C4FF;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+        #login-page .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 480px) {
+            #login-page .login-container {
+                padding: 32px 22px;
+                border-radius: 18px;
+            }
+
+            #login-page .login-container h1 {
+                font-size: 30px;
+            }
+
+            #login-form input {
+                font-size: 16px;
+            }
+
+            .loading-tagline {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #loading-screen,
+            #login-page,
+            #login-form input,
+            #login-form button {
+                transition: none;
+            }
+
+            .loading-progress {
+                animation-duration: 3s;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- KONNECT LOADING SCREEN -->
+
+    <div id="loading-screen">
+
+        <!-- FRIENDS STANDING TOGETHER -->
+
+        <div class="loading-scene" aria-hidden="true">
+
+            <svg
+                viewBox="0 0 1200 900"
+                preserveAspectRatio="xMidYMid slice"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <defs>
+
+                    <radialGradient id="sceneGlow">
+                        <stop offset="0%" stop-color="#164C83" stop-opacity=".6"/>
+                        <stop offset="100%" stop-color="#08111F" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <linearGradient id="groundGlow" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0E2A49" stop-opacity="0"/>
+                        <stop offset="100%" stop-color="#102A49" stop-opacity=".8"/>
+                    </linearGradient>
+
+                </defs>
+
+                <rect width="1200" height="900" fill="url(#sceneGlow)"/>
+
+                <ellipse
+                    cx="600"
+                    cy="760"
+                    rx="520"
+                    ry="230"
+                    fill="url(#groundGlow)"
+                />
+
+                <!-- Distant friends -->
+
+                <g fill="#020610">
+
+                    <circle cx="300" cy="425" r="55"/>
+
+                    <path d="
+                        M190 650
+                        L215 520
+                        Q235 470 300 470
+                        Q365 470 385 520
+                        L410 650
+                        Z
+                    "/>
+
+                    <circle cx="900" cy="425" r="55"/>
+
+                    <path d="
+                        M790 650
+                        L815 520
+                        Q835 470 900 470
+                        Q965 470 985 520
+                        L1010 650
+                        Z
+                    "/>
+
+                </g>
+
+                <!-- Central group of friends -->
+
+                <g fill="#030711">
+
+                    <!-- Friend on the left -->
+
+                    <circle cx="440" cy="360" r="64"/>
+
+                    <path d="
+                        M315 740
+                        L345 505
+                        Q365 425 440 425
+                        Q515 425 535 505
+                        L565 740
+                        Z
+                    "/>
+
+                    <!-- Friend in the middle -->
+
+                    <circle cx="600" cy="315" r="72"/>
+
+                    <path d="
+                        M455 760
+                        L485 485
+                        Q510 390 600 390
+                        Q690 390 715 485
+                        L745 760
+                        Z
+                    "/>
+
+                    <!-- Friend on the right -->
+
+                    <circle cx="760" cy="360" r="64"/>
+
+                    <path d="
+                        M635 740
+                        L665 505
+                        Q685 425 760 425
+                        Q835 425 855 505
+                        L885 740
+                        Z
+                    "/>
+
+                </g>
+
+                <!-- Ground shadow -->
+
+                <ellipse
+                    cx="600"
+                    cy="765"
+                    rx="420"
+                    ry="45"
+                    fill="#020610"
+                    opacity=".8"
+                />
+
+            </svg>
+
+        </div>
+
+        <!-- BRAND AND LOADING BAR -->
+
+        <div class="loading-content">
+
+            <div class="loading-logo">K</div>
+
+            <h1>KONNECT</h1>
+
+            <p class="loading-tagline">
+                Connect. Share. Belong.
+            </p>
+
+            <p class="loading-message">
+                BRINGING PEOPLE CLOSER
+            </p>
+
+            <p class="loading-bottom">
+                YOUR COMMUNITY. YOUR WORLD.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN PAGE -->
+
+    <div id="login-page">
+
+        <div class="login-container">
+
+            <h1>KONNECT</h1>
+
+            <p>
+                Connect with the people who matter.
+            </p>
+
+            <form id="login-form">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    Log In
+                </button>
+
+            </form>
+
+            <p id="login-message" aria-live="polite"></p>
+
+            <div class="login-footer">
+
+                <a href="signup.html" id="signup-link">
+                    Create a new account
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUPABASE LOGIN SYSTEM -->
+
+    <script type="module">
+
+        import { createClient } from
+            'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        const supabaseUrl =
+            'https://jraqdcwehucurholwuyl.supabase.co';
+
+        const supabaseKey =
+            'sb_publishable_qHq-gx_bK3px7UR94ID93A_ggGZPeby';
+
+        const supabase = createClient(
+            supabaseUrl,
+            supabaseKey
+        );
+
+
+        // LOADING SCREEN
+
+        const loadingScreen =
+            document.getElementById("loading-screen");
+
+        const loginPage =
+            document.getElementById("login-page");
+
+        const minimumLoadingTime = 4000;
+
+        const loadingStartedAt = Date.now();
+
+        function showLoginPage() {
+
+            const elapsedTime =
+                Date.now() - loadingStartedAt;
+
+            const remainingTime =
+                Math.max(0, minimumLoadingTime - elapsedTime);
+
+            setTimeout(function () {
+
+                loadingScreen.classList.add("fade-out");
+
+                loginPage.classList.add("show");
+
+                requestAnimationFrame(function () {
+
+                    requestAnimationFrame(function () {
+
+                        loginPage.classList.add("visible");
+
+                    });
+
+                });
+
+                setTimeout(function () {
+
+                    loadingScreen.style.display = "none";
+
+                }, 850);
+
+            }, remainingTime);
+
+        }
+
+        window.addEventListener(
+            "load",
+            showLoginPage,
+            { once: true }
+        );
+
+
+        // LOGIN SYSTEM
+
+        document.getElementById("login-form").addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const email = document.getElementById("email")
+                    .value.trim().toLowerCase();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const message =
+                    document.getElementById("login-message");
+
+                const button = document.querySelector(
+                    '#login-form button[type="submit"]'
+                );
+
+                message.textContent = "Logging in...";
+
+                button.disabled = true;
+
+                try {
+
+                    const { data, error } =
+                        await supabase.auth.signInWithPassword({
+                            email: email,
+                            password: password
+                        });
+
+                    if (error) {
+
+                        if (error.code === "email_not_confirmed") {
+
+                            message.textContent =
+                                "Please confirm your email before logging in.";
+
+                        } else {
+
+                            message.textContent = error.message;
+
+                        }
+
+                        return;
+
+                    }
+
+                    const user = data.user;
+
+                    if (!user) {
+
+                        message.textContent =
+                            "Login failed. Please try again.";
+
+                        return;
+
+                    }
+
+                    // SAVE CURRENT USER
+
+                    sessionStorage.setItem(
+                        "mrOkayCurrentUser",
+                        JSON.stringify({
+
+                            id: user.id,
+
+                            fullname:
+                                user.user_metadata?.fullname || "",
+
+                            username:
+                                user.user_metadata?.username || "",
+
+                            email: user.email,
+
+                            bio:
+                                user.user_metadata?.bio || "",
+
+                            profilePicture:
+                                user.user_metadata?.profilePicture || ""
+
+                        })
+                    );
+
+                    // OPEN HOME PAGE
+
+                    window.location.href = "home.html";
+
+                } catch (error) {
+
+                    console.error("Login error:", error);
+
+                    message.textContent =
+                        "Something went wrong. Please try again.";
+
+                } finally {
+
+                    button.disabled = false;
+
+                }
+
+            }
+        );
+
+
+        // SIGNUP LINK
+
+        document.getElementById("signup-link").addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                window.location.href = "signup.html";
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

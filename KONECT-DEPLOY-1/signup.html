@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KONNECT | Create Account</title>
+
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body class="signup-page">
+
+    <main class="signup-container">
+
+        <div class="signup-brand">
+
+            <div class="signup-logo">K</div>
+
+            <h1>KONNECT</h1>
+
+            <p class="signup-tagline">
+                Connect. Share. Belong.
+            </p>
+
+        </div>
+
+        <div class="signup-heading">
+
+            <h2>Create your account</h2>
+
+            <p>
+                Join your community and connect with friends.
+            </p>
+
+        </div>
+
+        <form id="signup-form">
+
+            <div class="signup-field">
+
+                <label for="fullname">Full name</label>
+
+                <input
+                    type="text"
+                    id="fullname"
+                    name="fullname"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+            </div>
+
+            <div class="signup-field">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+            <div class="signup-field">
+
+                <label for="signup-email">Email address</label>
+
+                <input
+                    type="email"
+                    id="signup-email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+            <div class="signup-field">
+
+                <label for="signup-password">Password</label>
+
+                <input
+                    type="password"
+                    id="signup-password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+            <div class="signup-field">
+
+                <label for="confirm-password">Confirm password</label>
+
+                <input
+                    type="password"
+                    id="confirm-password"
+                    name="confirm-password"
+                    placeholder="Enter your password again"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" id="signup-button">
+                Create Account
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </form>
+
+        <p id="signup-message" aria-live="polite"></p>
+
+        <div class="signup-footer">
+
+            <p>Already part of the community?</p>
+
+            <a href="index.html">
+                Log In to your account
+            </a>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="signup.js"></script>
+
+</body>
+</html>

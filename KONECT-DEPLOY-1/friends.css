@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+}
+
+/* NAVIGATION */
+
+.friends-navbar {
+    background: white;
+    height: 65px;
+    padding: 0 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.friends-navbar h2 {
+    color: #1877f2;
+}
+
+.friends-navbar a {
+    text-decoration: none;
+    color: #1877f2;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+/* MAIN CONTAINER */
+
+.friends-container {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.friends-container h1 {
+    color: #1877f2;
+}
+
+/* SECTIONS */
+
+.friends-section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.friends-section h3 {
+    margin-top: 0;
+}
+
+/* SEARCH */
+
+#user-search {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+#user-search:focus {
+    border-color: #1877f2;
+}
+
+/* USER CARDS */
+
+.friend-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.friend-info {
+    min-width: 0;
+}
+
+.friend-info strong {
+    display: block;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.friend-info small {
+    color: #777;
+}
+
+/* BUTTONS */
+
+.friend-card button {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
+    background: #1877f2;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.friend-card button:hover {
+    opacity: 0.85;
+}
+
+.friend-card button.danger {
+    background: #e53935;
+}
+
+.friend-card button.secondary {
+    background: #606770;
+}
+
+.empty-message {
+    color: #777;
+    font-size: 14px;
+}
+
+@media (max-width: 500px) {
+    .friends-container {
+        margin-top: 15px;
+    }
+
+    .friends-navbar {
+        padding: 0 12px;
+    }
+
+    .friends-navbar a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .friends-card {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONECT | Messages</title>
+    <link rel="stylesheet" href="messages.css">
+</head>
+<body>
+    <div class="messages-container">
+        <header class="messages-header">
+            <div class="messages-brand">
+                <h2>KONECT</h2>
+                <h3>Messages</h3>
+            </div>
+            <a href="home.html" class="back-home">← Back to Home</a>
+        </header>
+
+        <div class="messages-layout">
+            <aside class="chat-list">
+                <h3>Chats</h3>
+                <input type="search" id="chat-search" placeholder="Search conversations...">
+                <div id="chat-contacts"></div>
+            </aside>
+
+            <main class="chat-window">
+                <div class="chat-header">
+                    <h3 id="chat-title">Select a conversation</h3>
+                    <button id="delete-chat-button" type="button" disabled>
+                        Delete Conversation
+                    </button>
+                </div>
+
+                <div id="message-area">
+                    <p>Your messages will appear here.</p>
+                </div>
+
+                <form id="message-form">
+                    <input type="file" id="image-input" accept="image/*" hidden>
+                    <button type="button" id="image-button" aria-label="Attach image">📷</button>
+
+                    <input type="file" id="document-input"
+                        accept=".pdf,.doc,.docx,.txt,.xlsx,.pptx" hidden>
+                    <button type="button" id="document-button" aria-label="Attach document">📎</button>
+
+                    <input type="text" id="message-input"
+                        placeholder="Write a message..." autocomplete="off">
+                    <button type="submit">Send</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="messages.js"></script>
+</body>
+</html>

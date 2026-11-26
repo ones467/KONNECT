@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - KONECT</title>
+    <link rel="stylesheet" href="notification.css">
+</head>
+<body>
+
+    <header class="notifications-header">
+        <a href="home.html">← Back to Home</a>
+        <h2>🔔 Notifications</h2>
+    </header>
+
+    <main class="notifications-container">
+
+        <div class="notifications-top">
+            <h3>Your Notifications</h3>
+            <button id="mark-all-read">Mark all as read</button>
+        </div>
+
+        <div id="notifications-list">
+            <p class="empty-message">No notifications yet.</p>
+        </div>
+
+        <button id="clear-notifications" class="clear-button">
+            Clear All Notifications
+        </button>
+
+    </main>
+
+    <script type="module" src="notification.js"></script>
+</body>
+</html>

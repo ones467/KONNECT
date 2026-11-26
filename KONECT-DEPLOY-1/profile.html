@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KONECT | My Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="profile-navbar">
+        <h2>KONECT</h2>
+        <a href="home.html">Home</a>
+    </header>
+
+    <!-- PROFILE -->
+    <main class="profile-container">
+
+        <section class="profile-card">
+
+            <div class="profile-picture-area">
+
+                <img
+                    id="profile-picture"
+                    src="https://placehold.co/150x150?text=Profile"
+                    alt="Profile picture"
+                >
+
+                <label for="picture-upload" class="upload-label">
+                    Change Picture
+                </label>
+
+                <input
+                    type="file"
+                    id="picture-upload"
+                    accept="image/*"
+                    hidden
+                >
+
+            </div>
+
+            <h2 id="profile-name">Your Name</h2>
+            <p id="profile-username">@username</p>
+
+            <p id="profile-bio">No bio added yet.</p>
+
+            <button id="edit-profile-button">
+                Edit Profile
+            </button>
+
+        </section>
+
+        <!-- EDIT PROFILE FORM -->
+        <section id="edit-profile-section" class="edit-profile">
+
+            <h3>Edit Your Profile</h3>
+
+            <form id="profile-form">
+
+                <label for="edit-fullname">Full Name</label>
+                <input type="text" id="edit-fullname" required>
+
+                <label for="edit-username">Username</label>
+                <input type="text" id="edit-username" required>
+
+                <label for="edit-bio">About Me</label>
+                <textarea
+                    id="edit-bio"
+                    placeholder="Tell people about yourself..."
+                    maxlength="250"
+                ></textarea>
+
+                <button type="submit">Save Changes</button>
+
+                <button type="button" id="cancel-edit">
+                    Cancel
+                </button>
+
+                <p id="profile-message"></p>
+
+            </form>
+
+        </section>
+
+        <!-- USER POSTS -->
+        <section class="my-posts">
+
+            <h3>My Posts</h3>
+
+            <div id="my-posts-container"></div>
+
+        </section>
+
+    </main>
+
+    <script src="profile.js"></script>
+
+</body>
+</html>

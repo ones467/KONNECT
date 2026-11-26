@@ -1,0 +1,13 @@
+{
+  "name": "konect-social-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KONECT community social platform",
+  "type": "module",
+  "scripts": {
+    "check": "node --check home.js && node --check messages.js && node --check profile.js && node --check notification.js && node --check friends.js && node --check signup.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2"
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONECT | Friends</title>
+    <link rel="stylesheet" href="friends.css">
+</head>
+
+<body>
+
+    <header class="friends-navbar">
+        <h2>KONECT</h2>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <main class="friends-container">
+
+        <h1>Friends</h1>
+        <p>Connect with people on KONECT.</p>
+
+        <!-- SEARCH USERS -->
+        <section class="friends-section">
+            <h3>Find People</h3>
+
+            <input
+                type="search"
+                id="user-search"
+                placeholder="Search by name or username..."
+            >
+
+            <div id="search-results"></div>
+        </section>
+
+        <!-- RECEIVED REQUESTS -->
+        <section class="friends-section">
+            <h3>Friend Requests</h3>
+            <div id="incoming-requests"></div>
+        </section>
+
+        <!-- SENT REQUESTS -->
+        <section class="friends-section">
+            <h3>Sent Requests</h3>
+            <div id="sent-requests"></div>
+        </section>
+
+        <!-- FRIEND LIST -->
+        <section class="friends-section">
+            <h3>My Friends</h3>
+            <div id="friends-list"></div>
+        </section>
+
+    </main>
+<script type="module" src="friends.js"></script>
+
+</body>
+</html>

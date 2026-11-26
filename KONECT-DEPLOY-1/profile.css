@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+}
+
+/* NAVIGATION */
+
+.profile-navbar {
+    height: 65px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-navbar h2 {
+    color: #1877f2;
+}
+
+.profile-navbar a {
+    text-decoration: none;
+    color: #1877f2;
+    font-weight: bold;
+}
+
+/* PROFILE CONTAINER */
+
+.profile-container {
+    width: 100%;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.profile-picture-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+#profile-picture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #1877f2;
+}
+
+.upload-label {
+    color: #1877f2;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.profile-card h2 {
+    margin-bottom: 5px;
+}
+
+#profile-username {
+    color: #1877f2;
+}
+
+#profile-bio {
+    color: #606770;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#edit-profile-button {
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* EDIT PROFILE */
+
+.edit-profile {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.edit-profile form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.edit-profile input,
+.edit-profile textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.edit-profile textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.edit-profile button {
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #1877f2;
+    color: white;
+    font-weight: bold;
+}
+
+#cancel-edit {
+    background: #606770;
+}
+
+#profile-message {
+    color: #e53935;
+}
+
+/* MY POSTS */
+
+.my-posts {
+    margin-top: 25px;
+}
+
+.my-posts > h3 {
+    background: white;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.profile-post {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.profile-post h4 {
+    color: #1877f2;
+}
+
+@media (max-width: 600px) {
+    .profile-container {
+        margin-top: 15px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONECT | Home</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <button
+                id="create-menu-button"
+                class="icon-button"
+                type="button"
+                aria-label="Create"
+                title="Create"
+            >＋</button>
+
+            <h2>KONECT</h2>
+        </div>
+
+        <nav class="nav-center" aria-label="Main navigation">
+            <a
+                class="icon-button home-icon"
+                href="home.html"
+                aria-label="Home"
+                title="Home"
+            >⌂</a>
+        </nav>
+
+        <nav class="nav-right" aria-label="Account navigation">
+            <a
+                class="icon-button"
+                href="notification.html"
+                aria-label="Notifications"
+                title="Notifications"
+            >🔔</a>
+
+            <a
+                class="icon-button"
+                href="messages.html"
+                aria-label="Messages"
+                title="Messages"
+            >💬</a>
+
+            <a
+                class="icon-button profile-icon"
+                href="profile.html"
+                aria-label="Profile"
+                title="Profile"
+            >👤</a>
+
+            <button
+                id="logout-button"
+                class="icon-button"
+                type="button"
+                aria-label="Log out"
+                title="Log out"
+            >⇥</button>
+        </nav>
+
+        <div id="create-menu" class="create-menu" hidden>
+            <button id="open-post-composer" type="button">Create post</button>
+            <button id="upload-story-button" type="button">Upload story</button>
+            <button id="upload-video-button" type="button">Upload video</button>
+        </div>
+    </header>
+
+    <main class="home-content">
+        <h1 class="visually-hidden" id="welcome-user">Welcome!</h1>
+
+        <section id="posts-container" aria-label="Posts"></section>
+
+        <a class="add-friends-link" href="friends.html">＋ Add Friends</a>
+    </main>
+
+    <div id="post-modal" class="modal-backdrop" hidden>
+        <section
+            class="post-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="post-modal-title"
+        >
+            <button
+                id="close-post-modal"
+                class="modal-close"
+                type="button"
+                aria-label="Close"
+            >×</button>
+
+            <h2 id="post-modal-title">Create a post</h2>
+
+            <textarea
+                id="post-input"
+                placeholder="What's on your mind?"
+            ></textarea>
+
+            <button id="publish-button" type="button">Publish</button>
+        </section>
+    </div>
+
+    <script type="module" src="home.js"></script>
+</body>
+</html>
